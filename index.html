@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>friend.ai</title>
+    <meta
+      name="description"
+      content="Создай AI-друга и начни общаться в чате с бесплатной моделью OpenRouter под капотом."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body data-stage="builder">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Cloud companion</p>
+          <a class="brand" href="/">friend.ai</a>
+        </div>
+        <div class="status-cluster">
+          <div class="status-pill" id="connectionPill">Проверяю backend...</div>
+          <button class="ghost-button compact" id="resetFriendBtn" type="button">
+            Новый персонаж
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="hero-panel panel" id="heroPanel">
+          <p class="eyebrow">Mood-crafted AI friend</p>
+          <h1>Собери персонажа, который разговаривает именно в твоем ритме.</h1>
+          <p class="hero-copy">
+            Выбирай характер, честность, юмор и формат поддержки. После этого
+            получишь персонального AI-друга и сразу перейдешь в переписку.
+          </p>
+
+          <div class="hero-metrics">
+            <article>
+              <span>01</span>
+              <p>Гибкий конструктор личности через тумблеры и выпадающие списки.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <p>Бесплатный OpenRouter Free под капотом, без ввода API key у пользователя.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <p>Если серверный ключ еще не настроен, UX все равно можно тестировать в demo mode.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="builder-panel panel" id="builderPanel">
+          <div class="panel-heading">
+            <p class="eyebrow">Character Builder</p>
+            <h2>Настрой будущего AI-друга</h2>
+            <p>
+              Комбинируй мягкость, иронию, инициативность и вайб общения. Все
+              параметры можно менять до создания персонажа.
+            </p>
+          </div>
+
+          <div class="builder-grid">
+            <label class="field">
+              <span>Имя персонажа</span>
+              <input id="friendName" type="text" value="Mira" maxlength="24" />
+            </label>
+
+            <label class="field">
+              <span>Архетип</span>
+              <select id="archetypeSelect">
+                <option value="cozy">Cozy Optimist</option>
+                <option value="poet">Late-Night Poet</option>
+                <option value="strategist">Sharp Strategist</option>
+                <option value="spark">Playful Spark</option>
+                <option value="listener">Deep Listener</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Формат связи</span>
+              <select id="relationshipMode">
+                <option value="bestie">Личный bestie</option>
+                <option value="coach">Мягкий coach</option>
+                <option value="muse">Creative muse</option>
+                <option value="nightcall">Поздние разговоры</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Стиль речи</span>
+              <select id="speechStyle">
+                <option value="gentle">Бережный</option>
+                <option value="witty">Умный и колкий</option>
+                <option value="cinematic">Кинематографичный</option>
+                <option value="direct">Короткий и прямой</option>
+              </select>
+            </label>
+
+            <div class="field full">
+              <span>Уровень юмора</span>
+              <div class="toggle-group" id="humorToggle" data-default="playful">
+                <button type="button" data-value="dry">Сухой</button>
+                <button type="button" data-value="playful" aria-pressed="true">
+                  Игривый
+                </button>
+                <button type="button" data-value="chaotic">Хаотичный</button>
+              </div>
+            </div>
+
+            <div class="field full">
+              <span>Честность</span>
+              <div class="toggle-group" id="honestyToggle" data-default="balanced">
+                <button type="button" data-value="soft">Очень мягкая</button>
+                <button type="button" data-value="balanced" aria-pressed="true">
+                  Сбалансированная
+                </button>
+                <button type="button" data-value="blunt">Без фильтра</button>
+              </div>
+            </div>
+
+            <div class="field full">
+              <span>Энергия</span>
+              <div class="toggle-group" id="energyToggle" data-default="steady">
+                <button type="button" data-value="calm">Тихая</button>
+                <button type="button" data-value="steady" aria-pressed="true">
+                  Ровная
+                </button>
+                <button type="button" data-value="electric">Зажигательная</button>
+              </div>
+            </div>
+
+            <div class="field full">
+              <span>Инициативность</span>
+              <div class="toggle-group" id="initiativeToggle" data-default="active">
+                <button type="button" data-value="reactive">Ждет твоего сообщения</button>
+                <button type="button" data-value="active" aria-pressed="true">
+                  Часто подхватывает тему
+                </button>
+                <button type="button" data-value="bold">Ведет разговор</button>
+              </div>
+            </div>
+
+            <label class="field full">
+              <span>Общие интересы</span>
+              <input
+                id="interestsInput"
+                type="text"
+                value="музыка, стартапы, ночные прогулки"
+                maxlength="120"
+              />
+            </label>
+
+            <label class="field full">
+              <span>Что важно учесть в характере или контексте</span>
+              <textarea
+                id="memoryInput"
+                rows="3"
+                maxlength="180"
+              >Тебе важно чувствовать, что тебя правда слышат, а не просто поддерживают дежурными фразами.</textarea>
+            </label>
+          </div>
+
+          <div class="model-panel">
+            <div>
+              <p class="eyebrow">AI Engine</p>
+              <h3 id="modelTitle">Проверяю серверный OpenRouter</h3>
+              <p class="model-copy" id="modelNote">
+                Если ключ уже лежит в .env, friend.ai подключится автоматически
+                и будет отвечать через openrouter/free.
+              </p>
+              <p class="model-meta" id="modelMeta">Маршрут модели на сервере: openrouter/free</p>
+            </div>
+          </div>
+
+          <div class="builder-actions">
+            <button class="ghost-button" id="randomizeBtn" type="button">
+              Случайный вайб
+            </button>
+            <button class="primary-button" id="createFriendBtn" type="button">
+              Создать персонажа
+            </button>
+          </div>
+        </section>
+
+        <section class="chat-shell hidden" id="chatShell">
+          <aside class="profile-panel panel">
+            <div class="friend-badge" id="friendBadge">
+              <div class="friend-avatar" id="friendAvatar">M</div>
+              <div>
+                <p class="eyebrow">Current Character</p>
+                <h2 id="friendTitle">Mira</h2>
+                <p class="friend-subtitle" id="friendSubtitle">Cozy Optimist</p>
+              </div>
+            </div>
+
+            <p class="friend-summary" id="friendSummary"></p>
+
+            <div class="persona-context">
+              <article class="context-card">
+                <p class="eyebrow">Shared Interests</p>
+                <p class="context-copy" id="personaInterests"></p>
+              </article>
+
+              <article class="context-card">
+                <p class="eyebrow">Твоя инструкция</p>
+                <p class="context-copy" id="personaMemory"></p>
+              </article>
+            </div>
+
+            <div class="trait-stack" id="traitStack"></div>
+
+            <div class="starter-block">
+              <p class="eyebrow">Starter Prompts</p>
+              <div class="starter-list" id="starterList"></div>
+            </div>
+          </aside>
+
+          <section class="chat-panel panel">
+            <div class="chat-header">
+              <div>
+                <p class="eyebrow">Conversation</p>
+                <h2>Личная переписка</h2>
+              </div>
+              <p class="chat-status" id="chatStatus">
+                Персонаж пока не создан
+              </p>
+            </div>
+
+            <div class="model-insights">
+              <article class="model-card">
+                <p class="eyebrow">Current Model</p>
+                <h3 id="currentModelLabel">Модель пока не определена</h3>
+                <p class="model-card-copy" id="currentModelNote">
+                  После первого ответа здесь появится фактическая модель.
+                </p>
+              </article>
+
+              <article class="model-card">
+                <p class="eyebrow">Model History</p>
+                <div class="model-history" id="modelHistory"></div>
+              </article>
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+            <form class="composer" id="chatForm">
+              <textarea
+                id="messageInput"
+                rows="3"
+                placeholder="Напиши что-нибудь своему AI-другу..."
+              ></textarea>
+              <button class="primary-button" id="sendBtn" type="submit">
+                Отправить
+              </button>
+            </form>
+          </section>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
